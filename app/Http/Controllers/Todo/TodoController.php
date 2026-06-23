@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Todo;
 use App\Http\Controllers\Controller;
 use App\Models\Todo;
 use Illuminate\Http\Request;
+use App\Http\Requests\TodoRequest;
 
 class TodoController extends Controller
 {
@@ -21,30 +22,17 @@ class TodoController extends Controller
         return view('todo.app', compact('todos'));
     }
 
-    public function store(Request $request)
+    public function store(TodoRequest $request)
     {
-        $request->validate([
-            'task' => 'required|min:3'
-        ]);
-
-        Todo::create([
-            'task' => $request->task
-        ]);
+        Todo::create($request->validated());
 
         return redirect()->route('todo')->with('success', 'Task berhasil ditambahkan!');
     }
 
-    public function update(Request $request, $id)
+    public function update(TodoRequest $request, $id)
     {
-        $request->validate([
-            'task' => 'required|min:3'
-        ]);
-
         $todo = Todo::findOrFail($id);
-        $todo->update([
-            'task' => $request->task,
-            'is_done' => $request->is_done
-        ]);
+        $todo->update($request->validated());
 
         return redirect()->route('todo')->with('success', 'Task berhasil diperbarui!');
     }

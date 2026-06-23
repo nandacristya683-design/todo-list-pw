@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('todos', function (Blueprint $table) {
             $table->id();
             $table->string('task');
-            $table->boolean('is_done');
+            $table->boolean('is_done')->default(false);
             $table->timestamps();
         });
     }

@@ -15,12 +15,10 @@ class AuthController extends Controller
             'password' => 'required',
         ]);
 
-        if (Auth::attempt($credentials)) {
-            $request->session()->regenerate();
+        $remember = $request->filled('remember');
 
-            if ($request->filled('remember')) {
-                $request->session()->put('remember', true);
-            }
+        if (Auth::attempt($credentials, $remember)) {
+            $request->session()->regenerate();
 
             return redirect()->route('todo')->with('success', 'Selamat datang kembali!');
         }
@@ -28,5 +26,18 @@ class AuthController extends Controller
         return back()->withErrors([
             'email' => 'Email atau password salah.',
         ])->onlyInput('email');
+    }
+
+    /**
+     * Log the user out of the application.
+     */
+    public function logout(Request $request)
+    {
+        Auth::logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('login')->with('success', 'Anda telah logout!');
     }
 }

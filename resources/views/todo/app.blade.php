@@ -14,7 +14,12 @@
         <div class="max-w-3xl mx-auto px-4 py-3 flex justify-between items-center">
             <div class="text-white text-lg font-semibold">Simple To Do List</div>
             <div>
-                <a href="/logout" class="text-gray-300 hover:text-white transition">Logout</a>
+                <form action="{{ route('logout') }}" method="POST" class="inline">
+                    @csrf
+                    <button type="submit" class="text-gray-300 hover:text-white transition bg-transparent border-0 cursor-pointer p-0 font-medium">
+                        Logout
+                    </button>
+                </form>
             </div>
         </div>
     </nav>
